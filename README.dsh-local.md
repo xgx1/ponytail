@@ -22,3 +22,11 @@ DSH 技能分组仓：**dietrichgebert-ponytail**
 上游把六个技能放在嵌套的 `skills/` 目录里，与「分组仓技能放组根」的约定不符，
 本仓按其他组的先例把 `skills/*` 拍平到组根（`git mv skills/<name> .`）。
 除这一处结构改动外，技能正文与上游一致（MIT）。
+## 2026-12-16 本地合并（6 → 1）
+
+六个独立技能合并成 `ponytail` 单入口（运行时只装这一个）：
+
+- `skills/ponytail/SKILL.md` 的 description 覆盖 audit/review，正文末尾新增「Modes and subcommands」表。
+- `ponytail-audit` / `ponytail-review` / `ponytail-debt` / `ponytail-gain` / `ponytail-help` 的正文原样落到
+  `skills/ponytail/references/{audit,review,debt,gain,help}.md`（各加一行来源说明），按需读取。
+- `dsh-extensions/skills.disabled` 里 `skill:ponytail-*` 停用独立条目；目录本身保留（上游树不变）。

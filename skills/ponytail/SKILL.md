@@ -1,11 +1,10 @@
 ---
 name: ponytail
 description: >
-  Lazy senior dev mode: the smallest change that fully solves the task, and a
-  reply a busy human understands in one read. Use on any coding task (writing,
-  fixing, refactoring, reviewing, choosing dependencies) and when the user says
-  "ponytail", "be lazy", "simplest solution", "yagni", or complains about
-  over-engineering or bloat. Levels: lite, full (default), ultra.
+  Ponytail: lazy senior dev — smallest complete change, repo audit, and diff
+  review. Use on coding/audit/review, "ponytail", "be lazy", "simplest
+  solution", "yagni", over-engineering/bloat. Modes: lite, full (default), ultra.
+  Subcommands: audit, review, debt, gain, help.
 argument-hint: "[lite|full|ultra|off]"
 license: MIT
 ---
@@ -50,3 +49,18 @@ Never cut: validation at trust boundaries, error handling that prevents data los
 | **lite** | Build what was asked. Name the smaller option in one line and let the user pick. |
 | **full** | The rules above. Default. |
 | **ultra** | Also question the request: before building, push back on any part the need does not justify. |
+
+
+## Modes and subcommands
+
+This is the single ponytail entry. Default = the coding rules above. When the user asks for a ponytail subcommand (by name or by request), read only the matching reference file:
+
+| Request | Reference |
+|---|---|
+| Whole-repo quality audit (old `ponytail-audit`) | [references/audit.md](references/audit.md) |
+| Quality review of one change / diff (old `ponytail-review`) | [references/review.md](references/review.md) |
+| List `shortcut:` comments as a debt ledger (old `ponytail-debt`) | [references/debt.md](references/debt.md) |
+| Measured savings scoreboard (old `ponytail-gain`) | [references/gain.md](references/gain.md) |
+| Levels, config and help card (old `ponytail-help`) | [references/help.md](references/help.md) |
+
+The old separate entries `ponytail-audit`, `ponytail-review`, `ponytail-debt`, `ponytail-gain`, `ponytail-help` are merged here; if one is requested by name, load this skill and read its reference.
